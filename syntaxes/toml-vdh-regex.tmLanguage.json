@@ -1,0 +1,10 @@
+{
+  "scopeName": "vdh.toml.regex",
+  "injectionSelector": "L:source.toml",
+  "patterns": [
+    {
+      "name": "string.regexp.vdh",
+      "match": "(?<=from\\s*=\\s*')([^']+)(?=')"
+    }
+  ]
+}

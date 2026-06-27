@@ -1,0 +1,94 @@
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "smartnaming.toml",
+        ".vdh-smartnaming.toml",
+        "vdh.toml"
+      ],
+      "schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "VideoDownloadHelper Smart Naming Configuration",
+        "type": "object",
+
+        "properties": {
+          "max_length": {
+            "type": "integer",
+            "description": "Default maximum filename length."
+          },
+          "template": {
+            "type": "string",
+            "description": "Filename template composed of literal text and tokens: %title, %hostname, %selector.",
+            "pattern": "^(?:([^%]|%(?!title|hostname|selector))|%title|%hostname|%selector)+$"
+          },
+          "directory": {
+            "type": "string",
+            "description": "Default output directory (VDH 10.0.286+)."
+          },
+          "force_doc_title": {
+            "type": "boolean",
+            "description": "Use document.title instead of meta og:title."
+          },
+
+          "rule": {
+            "type": "array",
+            "description": "List of smart naming rules, evaluated in order.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "max_length": {
+                  "type": "integer",
+                  "description": "Maximum filename length for this rule."
+                },
+                "template": {
+                  "type": "string",
+                  "description": "Rule-specific filename template.",
+                  "pattern": "^(?:([^%]|%(?!title|hostname|selector))|%title|%hostname|%selector)+$"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "URL or hostname this rule applies to."
+                },
+                "selector": {
+                  "type": "string",
+                  "description": "CSS selector used to extract text from the page."
+                },
+                "directory": {
+                  "type": "string",
+                  "description": "Directory override for this rule."
+                },
+                "force_doc_title": {
+                  "type": "boolean",
+                  "description": "Override to use document.title instead of meta tags."
+                },
+
+                "replace": {
+                  "type": "array",
+                  "description": "List of replacement rules applied to the final filename.",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "from": {
+                        "type": "string",
+                        "description": "String or regex to match."
+                      },
+                      "to": {
+                        "type": "string",
+                        "description": "Replacement string."
+                      }
+                    },
+                    "required": ["from", "to"]
+                  }
+                }
+              },
+
+              "required": ["template", "url"]
+            }
+          }
+        },
+
+        "additionalProperties": false
+      }
+    }
+  ]
+}

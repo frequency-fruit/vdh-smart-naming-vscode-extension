@@ -1,0 +1,7 @@
+name: Bug Report
+description: File a bug report
+body:
+  - type: textarea
+    attributes:
+      label: Description
+      placeholder: What happened?

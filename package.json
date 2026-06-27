@@ -1,0 +1,80 @@
+{
+  "name": "vdh-smartnaming-support",
+  "displayName": "VideoDownloadHelper Smart Naming Support",
+  "description": "Schema validation, snippets, and regex highlighting for VDH smartnaming TOML files.",
+  "version": "1.0.0",
+  "publisher": "frequency-fruit",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "icon": "images/icon-256.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/frequency-fruit/vdh-smartnaming-support"
+  },
+  "bugs": {
+    "url": "https://github.com/frequency-fruit/vdh-smartnaming-support/issues"
+  },
+  "categories": [
+    "Programming Languages",
+    "Other"
+  ],
+  "keywords": [
+    "VideoDownloadHelper",
+    "smartnaming",
+    "TOML",
+    "schema"
+  ],
+  "license": "Unlicense",
+  "contributes": {
+    "languages": [
+      {
+        "id": "vdh-smartnaming",
+        "aliases": [
+          "VDH SmartNaming"
+        ],
+        "extensions": [
+          ".vdh-smartnaming.toml",
+          "smartnaming.toml",
+          "vdh.toml"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "jsonValidation": [
+      {
+        "fileMatch": [
+          "smartnaming.toml",
+          ".vdh-smartnaming.toml",
+          "vdh.toml"
+        ],
+        "url": "./schemas/smartnaming.schema.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "toml",
+        "path": "./snippets/vdh-smartnaming.code-snippets"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "toml",
+        "scopeName": "vdh.toml.regex",
+        "path": "./syntaxes/toml-vdh-regex.tmLanguage.json",
+        "injectTo": [
+          "source.toml"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "echo \"No build step yet\"",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.9.2"
+  }
+}

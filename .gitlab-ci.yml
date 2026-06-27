@@ -1,0 +1,39 @@
+stages:
+  - build
+  - publish
+
+variables:
+  NODE_ENV: "production"
+
+cache:
+  paths:
+    - node_modules/
+
+build_extension:
+  stage: build
+  image: node:20
+  script:
+    - npm install
+    - npm install -g vsce
+    - vsce package
+  artifacts:
+    paths:
+      - "*.vsix"
+    expire_in: 1 week
+
+license_check:
+  stage: test
+  script:
+    - test -f LICENSE
+
+#publish_extension:
+#  stage: publish
+#  image: node:20
+#  only:
+#    - tags
+#  script:
+#    - npm install
+#    - npm install -g vsce
+#    - vsce publish -p "$VSCE_PAT"
+#  dependencies:
+#    - build_extension

@@ -1,0 +1,34 @@
+{
+  "VDH Template: %title": {
+    "prefix": "vdh-title",
+    "body": ["%title"],
+    "description": "Insert %title (page title)"
+  },
+  "VDH Template: %hostname": {
+    "prefix": "vdh-hostname",
+    "body": ["%hostname"],
+    "description": "Insert %hostname (URL hostname)"
+  },
+  "VDH Template: %selector": {
+    "prefix": "vdh-selector",
+    "body": ["%selector"],
+    "description": "Insert %selector (CSS selector match)"
+  },
+  "VDH Rule Block": {
+    "prefix": "vdh-rule",
+    "body": [
+      "[[rule]]",
+      "url = '${1:example.com}'",
+      "template = '${2:%title}'",
+      "max_length = ${3:64}",
+      "selector = '${4:h1}'",
+      "directory = '${5:downloads}'",
+      "force_doc_title = ${6:false}",
+      "",
+      "replace = [",
+      "  { from = '${7:foo}', to = '${8:bar}' }",
+      "]"
+    ],
+    "description": "Insert a full VDH rule block"
+  }
+}
