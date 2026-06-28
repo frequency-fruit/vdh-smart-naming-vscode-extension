@@ -1,0 +1,17 @@
+.vscode/**
+.idea/**
+.github/**
+.gitignore
+.gitattributes
+.gitlab-ci.yml
+pnpm-lock.yaml
+pnpm-workspace.yaml
+*.vsix
+.vscodeignore
+.junie/**
+CONTRIBUTING.md
+hack/**
+
+# Only include icon-256.png from the images folder
+extension/images/*
+!extension/images/icon-256.png

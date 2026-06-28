@@ -2,12 +2,12 @@
   "name": "vdh-smartnaming-support",
   "displayName": "VideoDownloadHelper Smart Naming Support",
   "description": "Schema validation, snippets, and regex highlighting for VDH smartnaming TOML files.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "publisher": "frequency-fruit",
   "engines": {
     "vscode": "^1.80.0"
   },
-  "icon": "images/icon-256.png",
+  "icon": "extension/images/icon-256.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/frequency-fruit/vdh-smartnaming-support"
@@ -51,6 +51,20 @@
         "url": "./schemas/smartnaming.schema.json"
       }
     ],
+    "tomlValidation": [
+      {
+        "fileMatch": "**/smartnaming.toml",
+        "url": "./schemas/smartnaming.schema.json"
+      },
+      {
+        "fileMatch": "**/.vdh-smartnaming.toml",
+        "url": "./schemas/smartnaming.schema.json"
+      },
+      {
+        "fileMatch": "**/vdh.toml",
+        "url": "./schemas/smartnaming.schema.json"
+      }
+    ],
     "snippets": [
       {
         "language": "toml",
@@ -68,13 +82,17 @@
       }
     ]
   },
+  "extensionDependencies": [
+    "tamasfe.even-better-toml"
+  ],
   "scripts": {
-    "vscode:prepublish": "npm run build",
+    "vscode:prepublish": "pnpm run build",
     "build": "echo \"No build step yet\"",
-    "package": "vsce package",
+    "package": "vsce-pnpm pack",
     "publish": "vsce publish"
   },
   "devDependencies": {
-    "@vscode/vsce": "^3.9.2"
+    "@vscode/vsce": "^3.9.2",
+    "vsce-pnpm": "^0.1.0"
   }
 }
